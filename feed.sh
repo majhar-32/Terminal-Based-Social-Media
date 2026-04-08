@@ -69,12 +69,7 @@ do
     fi
 
     # ===== INTERACTION LOGIC WILL BE ADDED HERE =====
-
-done
-
-}
-
-if [ "$option" = "1" ]; then
+        if [ "$option" = "1" ]; then
         read -p "Enter post number: " num
         post_id=$(echo $post_ids | cut -d ' ' -f$num)
 
@@ -114,6 +109,21 @@ if [ "$option" = "1" ]; then
 
         found=false
 
-        while IFS='|' read -r c_post_id c_user_id c_usern
+        while IFS='|' read -r c_post_id c_user_id c_username c_comment
+        do
+            if [ "$c_post_id" = "$post_id" ]; then
+                echo "$c_username: $c_comment"
+                found=true
+            fi
+        done < "$COMMENTS_FILE"
 
-        
+        if [ "$found" = false ]; then
+            echo "No comments yet"
+        fi
+
+        echo
+        read -p "Press Enter to continue..."
+    fi
+done
+
+}
