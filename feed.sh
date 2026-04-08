@@ -73,3 +73,47 @@ do
 done
 
 }
+
+if [ "$option" = "1" ]; then
+        read -p "Enter post number: " num
+        post_id=$(echo $post_ids | cut -d ' ' -f$num)
+
+        if [ -z "$post_id" ]; then
+            continue
+        fi
+
+        if grep -q "^$post_id|$CURRENT_USER_ID$" "$LIKES_FILE"; then
+            continue
+        fi
+
+        echo "$post_id|$CURRENT_USER_ID" >> "$LIKES_FILE"
+    fi
+
+    if [ "$option" = "2" ]; then
+        read -p "Enter post number: " num
+        post_id=$(echo $post_ids | cut -d ' ' -f$num)
+
+        if [ -z "$post_id" ]; then
+            continue
+        fi
+
+        read -p "Write comment: " comment
+        echo "$post_id|$CURRENT_USER_ID|$CURRENT_USERNAME|$comment" >> "$COMMENTS_FILE"
+    fi
+
+    if [ "$option" = "3" ]; then
+        read -p "Enter post number: " num
+        post_id=$(echo $post_ids | cut -d ' ' -f$num)
+
+        if [ -z "$post_id" ]; then
+            continue
+        fi
+
+        echo
+        echo "=== Comments ==="
+
+        found=false
+
+        while IFS='|' read -r c_post_id c_user_id c_usern
+
+        
